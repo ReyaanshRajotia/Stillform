@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet">
+  <rect x="1" y="1" width="238" height="298" rx="16" fill="#EEE8DB"/>
+  <rect x="1" y="1" width="238" height="298" fill="none" stroke="#C4BCA9" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M64 190 L96 128" stroke="#B7795E" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g transform="translate(0, -55.7)">
+  
+  <path d="M120 196 L115.2 150.3 L159.1 147.2" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M159.1 147.2 L157.9 130.2" fill="none" stroke="#39463D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 186 L82.8 152 L77.3 120.5" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="78.4" cy="126.8" r="3.5" fill="#C08D6F"/>
+  <circle cx="84.0" cy="186.0" r="7" fill="#38585C"/>
+  <line x1="24.0" y1="227.0" x2="24.0" y2="212.0" stroke="#D9A986" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 219 L84 224 L84 188 L120 193 Z" fill="#446A6E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M109.2 220.5 L109.2 191.5 L120 193 L120 219 Z" fill="#3A423E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 216 L115.2 261.7 L71.6 255.6" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71.6 255.6 L74 238.8" fill="none" stroke="#4A5A50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 226 L80.4 259.8 L72.7 290.9" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="74.3" cy="284.7" r="3.5" fill="#D9A986"/>
+  <circle cx="84.0" cy="226.0" r="7" fill="#446A6E" stroke="#395342" stroke-width="3"/>
+  <circle cx="24.0" cy="203.6" r="15.9" fill="#33291F"/>
+  <circle cx="24" cy="206" r="15" fill="#D9A986" stroke="#395342" stroke-width="3"/>
+  
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet">
+  <rect x="1" y="1" width="238" height="298" rx="16" fill="#EEE8DB"/>
+  <rect x="1" y="1" width="238" height="298" fill="none" stroke="#C4BCA9" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M64 190 L96 128" stroke="#B7795E" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g transform="translate(0, -55.7)">
+  
+  <path d="M120 196 L115.2 150.3 L159.1 147.2" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M159.1 147.2 L157.9 130.2" fill="none" stroke="#39463D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 186 L50.1 183.6 L18.4 188.1" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="24.7" cy="187.2" r="3.5" fill="#C08D6F"/>
+  <circle cx="84.0" cy="186.0" r="7" fill="#38585C"/>
+  <line x1="24.0" y1="227.0" x2="24.0" y2="212.0" stroke="#D9A986" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 219 L84 224 L84 188 L120 193 Z" fill="#446A6E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M109.2 220.5 L109.2 191.5 L120 193 L120 219 Z" fill="#3A423E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 216 L115.2 261.7 L71.6 255.6" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71.6 255.6 L74 238.8" fill="none" stroke="#4A5A50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 226 L117.9 228.4 L149.2 235" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="143.0" cy="233.7" r="3.5" fill="#D9A986"/>
+  <circle cx="84.0" cy="226.0" r="7" fill="#446A6E" stroke="#395342" stroke-width="3"/>
+  <circle cx="24.0" cy="203.6" r="15.9" fill="#33291F"/>
+  <circle cx="24" cy="206" r="15" fill="#D9A986" stroke="#395342" stroke-width="3"/>
+  
+</g>
+</svg>
