@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet">
+  <rect x="1" y="1" width="238" height="298" rx="16" fill="#EEE8DB"/>
+  <rect x="1" y="1" width="238" height="298" fill="none" stroke="#C4BCA9" stroke-width="1" stroke-dasharray="4 4"/>
+  
+  <g transform="translate(0, 14.4)">
+  <line x1="16" y1="252" x2="224" y2="252" stroke="#C4BCA9" stroke-width="1"/>
+  <path d="M126.5 154.3 L80.5 152.7 L36.6 149.7" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36.6 149.7 L29.5 165.1" fill="none" stroke="#39463D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M160 154.4 L193.8 150.8 L224.6 142" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="218.4" cy="143.8" r="3.5" fill="#C08D6F"/>
+  <circle cx="160.0" cy="154.4" r="7" fill="#38585C"/>
+  <line x1="219.8" y1="169.2" x2="219.8" y2="154.2" stroke="#D9A986" stroke-width="6" stroke-linecap="round"/>
+  <path d="M117.5 138.7 L160 132 L160 168 L130.5 161.3 Z" fill="#446A6E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M130.3 136.7 L139.4 163.3 L130.5 161.3 L117.5 138.7 Z" fill="#3A423E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M121.5 145.7 L121.5 191.7 L118.4 235.6" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118.4 235.6 L135.3 237.6" fill="none" stroke="#4A5A50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M160 145.6 L193.8 142 L224.9 134.3" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="218.7" cy="135.9" r="3.5" fill="#D9A986"/>
+  <circle cx="160.0" cy="145.6" r="7" fill="#446A6E" stroke="#395342" stroke-width="3"/>
+  <circle cx="219.5" cy="144.9" r="15.9" fill="#33291F"/>
+  <circle cx="219.8271195349227" cy="148.18998692298572" r="15" fill="#D9A986" stroke="#395342" stroke-width="3"/>
+  <line x1="220.45429031452863" y1="154.15711829519537" x2="221.1859895574022" y2="161.11877156277328" stroke="#395342" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet">
+  <rect x="1" y="1" width="238" height="298" rx="16" fill="#EEE8DB"/>
+  <rect x="1" y="1" width="238" height="298" fill="none" stroke="#C4BCA9" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M150 150 L196 106" stroke="#B7795E" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g transform="translate(0, -3.2)">
+  <line x1="16" y1="252" x2="224" y2="252" stroke="#C4BCA9" stroke-width="1"/>
+  <path d="M120 204 L79.4 182.4 L101.4 144.3" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M101.4 144.3 L86.7 135.8" fill="none" stroke="#39463D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M79.9 207 L50.4 190 L19.7 181.2" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="25.8" cy="183.0" r="3.5" fill="#C08D6F"/>
+  <circle cx="79.9" cy="207.0" r="7" fill="#38585C"/>
+  <line x1="32.8" y1="274.2" x2="32.8" y2="259.2" stroke="#D9A986" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 227 L91.3 242.2 L80.2 208 L120 201 Z" fill="#446A6E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M111.4 231.6 L108.1 203.1 L120 201 L120 227 Z" fill="#3A423E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 224 L79.4 202.4 L101.4 164.3" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M101.4 164.3 L86.7 155.8" fill="none" stroke="#4A5A50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M91.6 243.2 L62.2 226.2 L31.4 217.4" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37.6" cy="219.2" r="3.5" fill="#D9A986"/>
+  <circle cx="91.6" cy="243.2" r="7" fill="#446A6E" stroke="#395342" stroke-width="3"/>
+  <circle cx="34.4" cy="256.0" r="15.9" fill="#33291F"/>
+  <circle cx="32.75184462583684" cy="253.15248849474858" r="15" fill="#D9A986" stroke="#395342" stroke-width="3"/>
+  <line x1="29.75184462583684" y1="247.95633607204195" x2="26.251844625836842" y2="241.89415824555087" stroke="#395342" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet">
+  <rect x="1" y="1" width="238" height="298" rx="16" fill="#EEE8DB"/>
+  <rect x="1" y="1" width="238" height="298" fill="none" stroke="#C4BCA9" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M150 150 L196 106" stroke="#B7795E" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g transform="translate(0, -3.2)">
+  <line x1="16" y1="252" x2="224" y2="252" stroke="#C4BCA9" stroke-width="1"/>
+  <path d="M120 204 L79.4 182.4 L101.4 144.3" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M101.4 144.3 L86.7 135.8" fill="none" stroke="#39463D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80.4 203.9 L50.9 186.9 L20.2 178.1" fill="none" stroke="#C08D6F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="26.3" cy="179.8" r="3.5" fill="#C08D6F"/>
+  <circle cx="80.4" cy="203.9" r="7" fill="#38585C"/>
+  <line x1="30.8" y1="268.7" x2="30.8" y2="253.7" stroke="#D9A986" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 227 L89.4 240.2 L80.7 205.2 L120 201 Z" fill="#446A6E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M110.8 231 L108.2 202.3 L120 201 L120 227 Z" fill="#3A423E" stroke="#395342" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 224 L79.4 202.4 L101.4 164.3" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M101.4 164.3 L86.7 155.8" fill="none" stroke="#4A5A50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M89.8 241.5 L123.6 238 L151.3 222" fill="none" stroke="#D9A986" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145.7" cy="225.2" r="3.5" fill="#D9A986"/>
+  <circle cx="89.8" cy="241.5" r="7" fill="#446A6E" stroke="#395342" stroke-width="3"/>
+  <circle cx="32.4" cy="250.5" r="15.9" fill="#33291F"/>
+  <circle cx="30.750478682950757" cy="247.65383282800943" r="15" fill="#D9A986" stroke="#395342" stroke-width="3"/>
+  <line x1="27.750478682950757" y1="242.4576804053028" x2="24.25047868295076" y2="236.39550257881172" stroke="#395342" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
