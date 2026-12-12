@@ -58,6 +58,7 @@ const images: Record<string, ImageSourcePropType> = {
   'deep-squat-pry': require('../../assets/illustrations/deep-squat-pry.png'),
   'jefferson-curl-prep': require('../../assets/illustrations/jefferson-curl-prep.png'),
   'side-bend-reach': require('../../assets/illustrations/side-bend-reach.png'),
+  'segmental-cat-cow': require('../../assets/illustrations/segmental-cat-cow.jpg'),
   'seated-spinal-waves': require('../../assets/illustrations/seated-spinal-waves.jpg'),
   'open-book-rotations': require('../../assets/illustrations/open-book-rotations.jpg'),
   'sphinx-to-child-flow': require('../../assets/illustrations/sphinx-to-child-flow.jpg'),

@@ -246,27 +246,6 @@ export const coreExercises = [
 
   /* ---------------------------- Posture / spine -------------------------- */
   {
-    id: 'dynamic-back-stretch',
-    title: 'Dynamic back stretch',
-    aliases: ['seated cat cow', 'spine articulation seated'],
-    mode: 'dynamic',
-    position: 'seated',
-    bodyAreas: ['spine', 'upper-back'],
-    equipment: ['chair'],
-    defaultDurationSeconds: 30,
-    cadence: 'Move slowly through 5–7 rounds, pausing at each end.',
-    setup: [
-      'Sit tall on a chair or the floor with the hands on the knees.',
-      'Round the spine as you exhale, then lift the chest as you inhale.',
-      'Keep the movement small enough to stay smooth.',
-    ],
-    sensationCue: 'Warmth and articulation through the whole spine, never a pinch.',
-    breathCue: 'Exhale to round, inhale to lengthen.',
-    avoid: ['Rushing to keep up with the countdown', 'Cranking the neck at the ends of the range'],
-    modification: 'Reduce the range and move only in the mid-back if the lower back is sensitive.',
-    illustrationId: 'ill.dynamic-back-stretch',
-  },
-  {
     id: 'seated-forward-spine-stretch',
     title: 'Seated forward spine stretch',
     aliases: ['staff forward fold', 'dandasana fold', 'paschimottanasana'],
