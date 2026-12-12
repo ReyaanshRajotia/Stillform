@@ -18,14 +18,14 @@
  */
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { PoseCanvas } from '@/components/movement/PoseCanvas';
 import { BackButton, Card, Chip, Divider, Screen, Text } from '@/components/ui';
 import { allExercises, allIllustrations, illustrationById } from '@/content/catalog';
 import { reviewStatusOf } from '@/domain/content';
 import { visualSignature } from '@/domain/visualSignature';
-import { colors, spacing } from '@/theme';
+import { createStyles, colors, spacing } from '@/theme';
 
 type StatusFilter = 'all' | 'approved' | 'draft';
 type ModeFilter = 'all' | 'static' | 'dynamic';
@@ -259,7 +259,7 @@ export default function PoseGalleryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   lede: {
     marginTop: spacing[2],
     marginBottom: spacing[5],
@@ -299,4 +299,4 @@ const styles = StyleSheet.create({
     marginTop: spacing[2],
     gap: 2,
   },
-});
+}));

@@ -6,3 +6,4 @@ export * from './intents';
 export * from './illustrations';
 export * from './sessions';
 export * from './validateContent';
+export * from './workouts';

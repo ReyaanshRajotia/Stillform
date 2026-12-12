@@ -8,7 +8,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import {
   BackButton,
@@ -39,7 +39,7 @@ import {
   dayReadiness,
 } from '@/services/yogaService';
 import { useYogaStore } from '@/stores/yogaStore';
-import { colors, spacing } from '@/theme';
+import { createStyles, colors, spacing } from '@/theme';
 
 export default function YogaProgramScreen() {
   const params = useLocalSearchParams<{ programId: string }>();
@@ -228,7 +228,7 @@ export default function YogaProgramScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   paragraph: {
     marginTop: spacing[2],
   },
@@ -246,12 +246,12 @@ const styles = StyleSheet.create({
   },
   unlockRowBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: colors.line,
+    borderBottomColor: c.line,
   },
   unlockReason: {
     marginTop: spacing[1],
   },
-});
+}));
 
 // The calendar cell status helper is exported so the review route and this
 // screen can never disagree about what a day looks like.

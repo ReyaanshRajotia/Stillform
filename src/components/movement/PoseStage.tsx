@@ -10,7 +10,6 @@
 import type { ReactNode } from 'react';
 import {
   Image,
-  StyleSheet,
   View,
   type StyleProp,
   type ImageSourcePropType,
@@ -19,7 +18,15 @@ import {
 
 import type { IllustrationSpec, Position } from '@/domain/content';
 import { exerciseImageFor } from '@/content/illustrationImages';
-import { colors, layout, radius, spacing } from '@/theme';
+import {
+  createStyles,
+  colors,
+  illustrationPaper,
+  layout,
+  radius,
+  spacing,
+  useThemeScheme,
+} from '@/theme';
 
 import { PoseCanvas } from './PoseCanvas';
 import { Text } from '../ui';
@@ -43,6 +50,8 @@ export type PoseStageProps = {
   accessibilityLabel?: string;
   /** `plain` drops the plate for use inside an existing surface. */
   tone?: 'plate' | 'plain';
+  /** Frame proportion. Guide art is contained, so nothing is ever cropped. */
+  aspect?: number;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -58,29 +67,39 @@ export function PoseStage({
   mirror = false,
   accessibilityLabel,
   tone = 'plate',
+  aspect = 4 / 5,
   style,
 }: PoseStageProps) {
   const guideImage: ImageSourcePropType | null = exerciseImageFor(exerciseId);
+  // Guide images are drawn on warm paper. The mat behind a contained image is
+  // painted the same paper, so letterboxing is invisible. At night the whole
+  // frame takes one scrim — image and mat together — so they never diverge.
+  const night = useThemeScheme() === 'dark';
 
   return (
     <View style={[{ width }, style]}>
       <View
         style={[
           styles.plate,
+          { aspectRatio: aspect },
           tone === 'plain' ? styles.platePlain : null,
+          guideImage ? styles.plateIllustration : null,
         ]}
       >
         {guideImage ? (
-          <Image
-            source={guideImage}
-            style={{ width, height: Math.round(width * 1.25) }}
-            resizeMode="cover"
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={
-              accessibilityLabel ?? illustration?.altText ?? 'Exercise guide illustration'
-            }
-          />
+          <View style={styles.imageFrame}>
+            <Image
+              source={guideImage}
+              style={styles.image}
+              resizeMode="contain"
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={
+                accessibilityLabel ?? illustration?.altText ?? 'Exercise guide illustration'
+              }
+            />
+            {night ? <View style={styles.scrim} pointerEvents="none" /> : null}
+          </View>
         ) : (
           <PoseCanvas
             illustration={illustration}
@@ -113,17 +132,39 @@ export function PoseStage({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   plate: {
+    width: '100%',
+    aspectRatio: 4 / 5,
     borderRadius: radius.card,
-    backgroundColor: colors.surfaceSunken,
+    backgroundColor: c.surfaceSunken,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
+    borderColor: c.line,
     overflow: 'hidden',
   },
   platePlain: {
     backgroundColor: 'transparent',
     borderWidth: 0,
+  },
+  plateIllustration: {
+    backgroundColor: illustrationPaper,
+  },
+  imageFrame: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: illustrationPaper,
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+  },
+  scrim: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(14, 18, 13, 0.16)',
   },
   badge: {
     position: 'absolute',
@@ -132,7 +173,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[3],
     paddingVertical: spacing[1],
     borderRadius: radius.pill,
-    backgroundColor: colors.sagePale,
+    backgroundColor: c.sagePale,
   },
   corner: {
     position: 'absolute',
@@ -142,4 +183,4 @@ const styles = StyleSheet.create({
   caption: {
     marginTop: spacing[2],
   },
-});
+}));

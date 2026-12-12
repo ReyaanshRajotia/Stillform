@@ -18,7 +18,7 @@
  */
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import { contactGroups, placeScene } from '@/components/movement/scene';
@@ -49,7 +49,7 @@ import {
 } from '@/domain/yoga';
 import { yogaExercises } from '@/content/exercisesYoga';
 import { yogaPreviewExercises } from '@/content/yogaPreview';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 type Tab = 'asanas' | 'days' | 'rules';
 
@@ -382,7 +382,7 @@ function DayCard({ day, stage }: { day: YogaDay; stage: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   chipWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[8],
     borderTopWidth: layout.hairline,
-    borderTopColor: colors.line,
+    borderTopColor: c.line,
     paddingTop: spacing[4],
   },
-});
+}));

@@ -10,6 +10,7 @@ import { DEFAULT_PREFERENCES, readPreferences } from '@/stores/preferencesStore'
 import { getDatabase } from '@/db/database';
 
 const KEYS: (keyof Preferences)[] = [
+  'themeMode',
   'keepAwake',
   'voiceCues',
   'haptics',
@@ -28,6 +29,10 @@ export async function loadPreferences(): Promise<Preferences> {
   for (const row of rows) {
     if (row.key === 'reduceMotion') {
       stored.reduceMotion = row.value as Preferences['reduceMotion'];
+      continue;
+    }
+    if (row.key === 'themeMode') {
+      stored.themeMode = row.value as Preferences['themeMode'];
       continue;
     }
     if (row.value === 'true' || row.value === 'false') {

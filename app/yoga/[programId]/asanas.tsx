@@ -8,7 +8,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import { exerciseById, getIllustration } from '@/content/catalog';
@@ -27,7 +27,7 @@ import { yogaAsanaById, yogaExerciseById, yogaProgramById } from '@/content/yoga
 import type { YogaProgramId } from '@/domain/yoga';
 import { asanaLibrary, type AsanaLibraryEntry } from '@/services/yogaService';
 import { useYogaStore } from '@/stores/yogaStore';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 type Filter = 'all' | 'available' | 'locked';
 
@@ -188,7 +188,7 @@ export default function YogaAsanaLibraryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   chipWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[6],
     borderTopWidth: layout.hairline,
-    borderTopColor: colors.line,
+    borderTopColor: c.line,
     paddingTop: spacing[3],
   },
-});
+}));

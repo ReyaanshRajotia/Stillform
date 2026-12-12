@@ -18,7 +18,7 @@
  * neutral silhouette pretending to demonstrate a movement.
  */
 import { useEffect, useMemo } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -32,7 +32,7 @@ import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
 import { useReduceMotion } from '@/accessibility/useReduceMotion';
 import type { IllustrationSpec, Position } from '@/domain/content';
-import { colors, semantic, stroke, theme } from '@/theme';
+import { createStyles, colors, semantic, stroke, theme } from '@/theme';
 
 import { InstructionOverlay } from './InstructionOverlay';
 import { placeScene } from './scene';
@@ -498,7 +498,7 @@ function SceneFurniture({ context, muted }: { context: readonly string[]; muted:
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -508,8 +508,8 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: colors.line,
-    backgroundColor: colors.surfaceSunken,
+    borderColor: c.line,
+    backgroundColor: c.surfaceSunken,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   pendingText: {
-    color: colors.inkFaint,
+    color: c.inkFaint,
     textAlign: 'center',
   },
-});
+}));

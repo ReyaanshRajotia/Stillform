@@ -8,7 +8,12 @@ import { create } from 'zustand';
 
 export type MotionPreference = 'system' | 'on' | 'off';
 
+/** 'system' follows the OS appearance; the other two override it. */
+export type ThemePreference = 'system' | 'light' | 'dark';
+
 export type Preferences = {
+  /** Light, dark, or whatever the device is set to. */
+  themeMode: ThemePreference;
   /** Keep the screen awake during an active session. */
   keepAwake: boolean;
   /** Voice cues on transitions and side changes. */
@@ -26,6 +31,7 @@ export type Preferences = {
 };
 
 export const DEFAULT_PREFERENCES: Preferences = {
+  themeMode: 'system',
   keepAwake: true,
   voiceCues: false,
   haptics: true,
@@ -56,6 +62,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
 export function readPreferences(): Preferences {
   const state = usePreferencesStore.getState();
   return {
+    themeMode: state.themeMode,
     keepAwake: state.keepAwake,
     voiceCues: state.voiceCues,
     haptics: state.haptics,

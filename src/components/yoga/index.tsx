@@ -13,7 +13,7 @@
  *     carries a word, a mark or a label; the palette only reinforces it.
  */
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import {
@@ -40,7 +40,7 @@ import type {
   YogaStability,
   YogaVariant,
 } from '@/domain/yoga';
-import { colors, layout, radius, spacing } from '@/theme';
+import { createStyles, colors, layout, radius, spacing } from '@/theme';
 
 import type { AsanaLibraryEntry } from '@/services/yogaService';
 import type { DayReadiness } from '@/services/yogaService';
@@ -631,12 +631,12 @@ export function LockedNotice({ title, body }: { title: string; body: string }) {
 
 export { Divider, SectionHeading };
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   pendingPlate: {
     borderRadius: radius.card,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surfaceMuted,
+    borderColor: c.line,
+    backgroundColor: c.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing[2],
@@ -647,7 +647,7 @@ const styles = StyleSheet.create({
     height: 46,
     borderWidth: layout.hairline,
     borderStyle: 'dashed',
-    borderColor: colors.lineStrong,
+    borderColor: c.lineStrong,
     borderRadius: radius.small,
     marginBottom: spacing[1],
   },
@@ -664,17 +664,17 @@ const styles = StyleSheet.create({
     height: 46,
     borderRadius: radius.small,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
+    borderColor: c.line,
+    backgroundColor: c.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   dayCellActive: {
-    backgroundColor: colors.sageDeep,
-    borderColor: colors.sageDeep,
+    backgroundColor: c.sageDeep,
+    borderColor: c.sageDeep,
   },
   dayCellReview: {
-    backgroundColor: colors.sagePale,
+    backgroundColor: c.sagePale,
   },
   legend: {
     flexDirection: 'row',
@@ -712,7 +712,7 @@ const styles = StyleSheet.create({
     gap: spacing[4],
     paddingVertical: spacing[3],
     borderBottomWidth: layout.hairline,
-    borderBottomColor: colors.line,
+    borderBottomColor: c.line,
   },
   variantText: {
     flex: 1,
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
     marginTop: spacing[3],
     padding: spacing[4],
     borderRadius: radius.small,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: c.surfaceMuted,
     gap: spacing[1],
   },
   lockText: {
@@ -769,14 +769,14 @@ const styles = StyleSheet.create({
     minHeight: 96,
     borderRadius: radius.small,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
+    borderColor: c.line,
+    backgroundColor: c.surface,
     padding: spacing[4],
-    color: colors.ink,
+    color: c.ink,
     textAlignVertical: 'top',
   },
   noteInputFocused: {
-    borderColor: colors.sage,
+    borderColor: c.sage,
   },
   recommendationTitle: {
     marginTop: spacing[2],
@@ -788,9 +788,9 @@ const styles = StyleSheet.create({
     marginTop: spacing[5],
     padding: spacing[5],
     borderRadius: radius.card,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: c.surfaceMuted,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
+    borderColor: c.line,
   },
   safetyText: {
     marginTop: spacing[2],
@@ -799,6 +799,6 @@ const styles = StyleSheet.create({
     marginTop: spacing[4],
     padding: spacing[4],
     borderRadius: radius.small,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: c.surfaceMuted,
   },
-});
+}));

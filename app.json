@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Stillform",
+    "name": "Relax",
     "slug": "stillform",
     "version": "1.0.0",
     "scheme": "stillform",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "backgroundColor": "#F4F0E7",
     "newArchEnabled": true,
     "ios": {
@@ -43,6 +43,12 @@
       "expo-sqlite",
       "expo-audio",
       "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Relax uses your photo library only to add progress photos that stay on this device."
+        }
+      ],
       [
         "expo-notifications",
         {

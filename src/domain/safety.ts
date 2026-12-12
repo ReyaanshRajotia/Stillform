@@ -11,7 +11,7 @@ import type { BuiltSessionPlan } from './plan';
 /** Shown once, on first launch, and always reachable from Profile → Safety. */
 export const FIRST_USE_DISCLOSURE: readonly string[] = [
   'Stop immediately if you feel sharp pain, numbness, tingling, dizziness, or any new symptom.',
-  'Stillform offers general movement guidance, not medical advice.',
+  'Relax offers general movement guidance, not medical advice.',
   'Speak with a qualified clinician before starting if you are pregnant, injured, managing a medical condition, or have persistent pain.',
   'Never push a stretch to the point of joint pain. Discomfort at the edge of a controlled range is the aim.',
 ] as const;

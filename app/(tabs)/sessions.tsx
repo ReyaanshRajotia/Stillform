@@ -6,16 +6,16 @@
  */
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { SessionCard } from '@/components/session';
 import { Button, Card, Chip, Reveal, Screen, ScreenHeader, SectionHeading, Text } from '@/components/ui';
-import { publishedSessions, sessionById, sessionPlans } from '@/content/catalog';
+import { allExercises, publishedSessions, sessionById, sessionPlans } from '@/content/catalog';
 import { sessionCategories } from '@/content/categories';
 import { yogaPrograms } from '@/content/yoga';
 import { formatDurationHuman } from '@/domain/plan';
 import { loadEnrollments } from '@/services/yogaService';
-import { colors, spacing } from '@/theme';
+import { createStyles, colors, spacing, useThemeScheme } from '@/theme';
 
 type DurationBand = 'any' | 'short' | 'medium' | 'long';
 
@@ -28,6 +28,8 @@ const BANDS: { id: DurationBand; label: string }[] = [
 
 export default function SessionsScreen() {
   const router = useRouter();
+  // Repaint on a theme change while the tab is mounted but not focused.
+  useThemeScheme();
   const [category, setCategory] = useState<string | null>(null);
   const [band, setBand] = useState<DurationBand>('any');
   const [yogaEnrolled, setYogaEnrolled] = useState<string | null>(null);
@@ -79,6 +81,23 @@ export default function SessionsScreen() {
           style={styles.yogaAction}
           hint={yogaEnrolled ? `In progress: ${yogaEnrolled}` : 'Foundations · Mobility · Balance'}
           accessibilityHint="Opens the Yoga programs"
+        />
+      </Card>
+
+      {/* The movement library is a reference, not a place to train from, so it
+          sits inside Sessions rather than taking a tab of its own. */}
+      <SectionHeading title="Movement library" action={`${allExercises.length} movements`} />
+      <Card>
+        <Text variant="bodyS" color={colors.inkMuted}>
+          Every movement the app can ask you to do, with its setup, sensation cue, modification and
+          its own illustration.
+        </Text>
+        <Button
+          label="Open movement library"
+          variant="secondary"
+          onPress={() => router.push('/library')}
+          style={styles.yogaAction}
+          accessibilityHint="Opens the searchable movement library"
         />
       </Card>
 
@@ -138,7 +157,7 @@ export default function SessionsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   chipWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -151,4 +170,4 @@ const styles = StyleSheet.create({
     marginTop: spacing[4],
     alignSelf: 'flex-start',
   },
-});
+}));

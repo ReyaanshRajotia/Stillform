@@ -17,9 +17,11 @@ import { sessionCategories } from './categories';
 import { coreExercises } from './exercises';
 import { mobilityExercises } from './exercisesMobility';
 import { morningExercises } from './exercisesMorning';
+import { workoutExercises } from './exercisesWorkout';
 import { yogaExercises } from './exercisesYoga';
 import { illustrations } from './illustrations';
 import { sessions } from './sessions';
+import { workoutPlans } from './workouts';
 
 /** Bump when bundled content changes so seeded metadata can be reconciled. */
 export const CATALOG_VERSION = '1.0.0';
@@ -29,11 +31,16 @@ export const allExercises: readonly Exercise[] = [
   ...coreExercises,
   ...mobilityExercises,
   ...morningExercises,
+  ...workoutExercises,
   ...yogaExercises,
 ];
 export const allSessions: readonly Session[] = sessions;
 export const allIllustrations: readonly IllustrationSpec[] = illustrations;
 export const allCategories: readonly SessionCategory[] = sessionCategories;
+export const allWorkouts = workoutPlans;
+export const workoutById: ReadonlyMap<string, (typeof workoutPlans)[number]> = new Map(
+  workoutPlans.map((workout) => [workout.id, workout]),
+);
 
 export const exerciseById: ReadonlyMap<string, Exercise> = new Map(
   allExercises.map((exercise) => [exercise.id, exercise]),

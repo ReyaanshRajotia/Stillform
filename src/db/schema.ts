@@ -5,11 +5,11 @@
  * the database holds catalog metadata plus what the user actually did.
  */
 /**
- * Bumped to 2 when the Yoga tables were added. The DDL is additive
- * (`CREATE TABLE IF NOT EXISTS`), so a device on version 1 gains the new tables
+ * Bumped to 2 for Yoga and to 3 for body tracking. The DDL is additive
+ * (`CREATE TABLE IF NOT EXISTS`), so an older device gains the new tables
  * without losing a single stored run.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const DATABASE_NAME = 'stillform.db';
 
@@ -102,6 +102,26 @@ CREATE TABLE IF NOT EXISTS yoga_day_records (
 );
 
 CREATE INDEX IF NOT EXISTS idx_yoga_days_program ON yoga_day_records (program_id, day_number);
+
+-- --------------------------------------------------------------------------
+-- Body tracking
+-- --------------------------------------------------------------------------
+-- One morning weight per local calendar day: logging again replaces the day.
+CREATE TABLE IF NOT EXISTS weight_entries (
+  date TEXT PRIMARY KEY,
+  weight_kg REAL NOT NULL,
+  recorded_at_utc TEXT NOT NULL
+);
+
+-- The image itself lives in the document directory; the row only names it.
+CREATE TABLE IF NOT EXISTS progress_photos (
+  id TEXT PRIMARY KEY,
+  file_name TEXT NOT NULL,
+  taken_on TEXT NOT NULL,
+  created_at_utc TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_progress_photos_created ON progress_photos (created_at_utc DESC);
 `;
 
 /** Terminal statuses never resume; only `active` and `paused` runs do. */

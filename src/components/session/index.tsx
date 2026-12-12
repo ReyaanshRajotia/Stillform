@@ -6,7 +6,7 @@
  * browsing already teaches what a session is: the artwork carries the meaning
  * and the text confirms it.
  */
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import { Button, Card, Divider, Pill, StatTile, Text } from '@/components/ui';
@@ -15,7 +15,7 @@ import { categoryById, getIllustration } from '@/content/catalog';
 import type { Exercise, IllustrationSpec, Position, Session } from '@/domain/content';
 import { formatDurationHuman, intervalLabel, type BuiltSessionPlan } from '@/domain/plan';
 import { SAFETY_FOOTNOTE, type SafetyReview } from '@/domain/safety';
-import { colors, layout, radius, spacing } from '@/theme';
+import { createStyles, colors, layout, radius, spacing } from '@/theme';
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -369,7 +369,7 @@ export function nextUpLabel(title: string, laterality: Parameters<typeof interva
   return intervalLabel(title, laterality);
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   cardRow: {
     flexDirection: 'row',
     gap: spacing[4],
@@ -409,7 +409,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing[3],
     borderBottomWidth: layout.hairline,
-    borderBottomColor: colors.line,
+    borderBottomColor: c.line,
   },
   exerciseRowCompact: {
     paddingVertical: spacing[2],
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: colors.surfaceRaised,
+    backgroundColor: c.surfaceRaised,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
     maxHeight: '88%',
@@ -490,11 +490,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[4],
     borderRadius: radius.pill,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
+    borderColor: c.line,
+    backgroundColor: c.surface,
   },
   summaryButton: {
     alignSelf: 'stretch',
     marginTop: spacing[4],
   },
-});
+}));

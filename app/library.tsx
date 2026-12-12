@@ -1,19 +1,27 @@
 /**
- * Mobility — the movement library.
+ * The movement library.
  *
- * Searchable by name, alias and body area: "legs up" finds Legs Against wall.
- * Every row shows that movement's own pose, so the library is browsed by shape
- * as much as by name.
+ * Reached from Sessions: it is a reference for every movement the app can ask
+ * you to do, not a place to train from. Searchable by name, alias and body
+ * area, and browsed by shape — every row shows its own pose.
  */
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import { ExerciseRow } from '@/components/session';
-import { Chip, Reveal, Screen, ScreenHeader, SectionHeading, Text } from '@/components/ui';
+import {
+  BackButton,
+  Chip,
+  Reveal,
+  Screen,
+  ScreenHeader,
+  SectionHeading,
+  Text,
+} from '@/components/ui';
 import { allExercises, searchExercises } from '@/content/catalog';
 import type { MovementMode } from '@/domain/content';
-import { colors, fontFamily, layout, radius, spacing } from '@/theme';
+import { createStyles, colors, fontFamily, layout, radius, spacing } from '@/theme';
 
 const MODES: { id: MovementMode | 'any'; label: string }[] = [
   { id: 'any', label: 'All movement' },
@@ -22,7 +30,7 @@ const MODES: { id: MovementMode | 'any'; label: string }[] = [
   { id: 'mixed', label: 'Mixed' },
 ];
 
-export default function MobilityScreen() {
+export default function LibraryScreen() {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<MovementMode | 'any'>('any');
@@ -34,9 +42,10 @@ export default function MobilityScreen() {
 
   return (
     <Screen>
+      <BackButton />
       <ScreenHeader
         overline={`${allExercises.length} movements`}
-        title="Mobility"
+        title="Movement library"
         lede="Every movement in the library, with setup, sensation, modification and its own illustration."
       />
 
@@ -87,18 +96,18 @@ export default function MobilityScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   input: {
     minHeight: layout.minTouchTarget,
     marginTop: spacing[4],
     borderRadius: radius.pill,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
+    borderColor: c.line,
+    backgroundColor: c.surface,
     paddingHorizontal: spacing[5],
     fontFamily: fontFamily.sans,
     fontSize: 16,
-    color: colors.ink,
+    color: c.ink,
   },
   chipWrap: {
     flexDirection: 'row',
@@ -106,4 +115,4 @@ const styles = StyleSheet.create({
     gap: spacing[2],
     marginTop: spacing[4],
   },
-});
+}));

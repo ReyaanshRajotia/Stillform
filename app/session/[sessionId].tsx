@@ -7,7 +7,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import { ExerciseRow, SafetySheet, openingPose } from '@/components/session';
@@ -29,7 +29,7 @@ import { formatDurationHuman } from '@/domain/plan';
 import { buildSafetyReview } from '@/domain/safety';
 import { startRun, visualReadinessOfPlan } from '@/services/sessionRunService';
 import { usePreferencesStore } from '@/stores/preferencesStore';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 export default function SessionOverviewScreen() {
   const params = useLocalSearchParams<{ sessionId: string; intent?: string }>();
@@ -230,7 +230,7 @@ export default function SessionOverviewScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   title: {
     marginTop: spacing[1],
     marginBottom: spacing[3],
@@ -261,4 +261,4 @@ const styles = StyleSheet.create({
     marginBottom: spacing[3],
     gap: 2,
   },
-});
+}));

@@ -6,12 +6,11 @@
  * state is communicated by colour alone — chips carry a mark, buttons carry
  * text, the timer carries a label.
  */
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text as RNText,
   View,
   type StyleProp,
@@ -24,9 +23,19 @@ import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { useReduceMotion } from '@/accessibility/useReduceMotion';
-import { colors, layout, radius, shadow, spacing, type, type TypeToken } from '@/theme';
+import { createStyles, colors, layout, radius, shadow, spacing, type, type TypeToken } from '@/theme';
 
 import { IconBack, IconChevron } from './icons';
+
+/**
+ * Set while a persistent top bar owns the top safe-area inset. Screens then
+ * start below the bar instead of adding the inset a second time.
+ */
+const ScreenTopInsetContext = createContext(false);
+
+export function ScreenTopInsetProvider({ children }: { children: ReactNode }) {
+  return <ScreenTopInsetContext.Provider value>{children}</ScreenTopInsetContext.Provider>;
+}
 
 /* -------------------------------------------------------------------------- */
 /* Text                                                                       */
@@ -230,11 +239,13 @@ export type ScreenProps = {
 
 export function Screen({ children, scroll = true, bleed = false, style, contentStyle }: ScreenProps) {
   const insets = useSafeAreaInsets();
+  const topInsetConsumed = useContext(ScreenTopInsetContext);
+  const topPadding = topInsetConsumed ? 0 : insets.top;
   const padding = bleed ? 0 : layout.screenPadding;
 
   if (!scroll) {
     return (
-      <View style={[styles.screen, { paddingTop: insets.top, paddingHorizontal: padding }, style, contentStyle]}>
+      <View style={[styles.screen, { paddingTop: topPadding, paddingHorizontal: padding }, style, contentStyle]}>
         {children}
       </View>
     );
@@ -245,7 +256,7 @@ export function Screen({ children, scroll = true, bleed = false, style, contentS
       style={[styles.screen, style]}
       contentContainerStyle={[
         {
-          paddingTop: insets.top + spacing[2],
+          paddingTop: topPadding + spacing[2],
           paddingBottom: insets.bottom + spacing[12],
           paddingHorizontal: padding,
         },
@@ -484,20 +495,20 @@ export function Pill({ label, tone = 'sage' }: { label: string; tone?: 'sage' | 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   screen: {
     flex: 1,
-    backgroundColor: colors.canvas,
+    backgroundColor: c.canvas,
   },
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: c.surface,
     borderRadius: radius.card,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
+    borderColor: c.line,
   },
   divider: {
     height: layout.hairline,
-    backgroundColor: colors.line,
+    backgroundColor: c.line,
     marginVertical: spacing[4],
   },
   button: {
@@ -523,12 +534,12 @@ const styles = StyleSheet.create({
     paddingVertical: spacing[2],
     borderRadius: radius.pill,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
+    borderColor: c.line,
+    backgroundColor: c.surface,
   },
   chipSelected: {
-    backgroundColor: colors.sagePale,
-    borderColor: colors.sage,
+    backgroundColor: c.sagePale,
+    borderColor: c.sage,
   },
   sectionHeading: {
     flexDirection: 'row',
@@ -566,7 +577,7 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouchTarget + 16,
     paddingVertical: spacing[3],
     borderBottomWidth: layout.hairline,
-    borderBottomColor: colors.line,
+    borderBottomColor: c.line,
   },
   rowLast: {
     borderBottomWidth: 0,
@@ -589,7 +600,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing[3],
     paddingHorizontal: spacing[4],
     borderRadius: radius.small,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: c.surfaceMuted,
   },
   statLabel: {
     marginTop: 1,
@@ -600,4 +611,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     alignSelf: 'flex-start',
   },
-});
+}));

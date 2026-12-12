@@ -9,7 +9,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PoseStage } from '@/components/movement/PoseStage';
 import {
@@ -31,7 +31,7 @@ import { dayByNumber, yogaDayActiveSeconds, yogaDaySteps, type YogaProgramId, ty
 import { exerciseCautions } from '@/domain/safety';
 import { currentRecommendation, dayReadiness, startYogaDay } from '@/services/yogaService';
 import { useYogaStore } from '@/stores/yogaStore';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 export default function YogaDayScreen() {
   const params = useLocalSearchParams<{ programId: string; dayNumber: string }>();
@@ -219,7 +219,7 @@ export default function YogaDayScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   pillRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[5],
     borderTopWidth: layout.hairline,
-    borderTopColor: colors.line,
+    borderTopColor: c.line,
     paddingTop: spacing[3],
   },
-});
+}));

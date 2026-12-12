@@ -7,7 +7,7 @@
  * linework icons as navigation, so every action is a shape before it is a word.
  */
 import { useEffect } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -29,7 +29,7 @@ import {
 import type { IllustrationSpec } from '@/domain/content';
 import { formatClock, formatClockSpoken, type RunInterval } from '@/domain/plan';
 import type { PlayerPhase } from '@/domain/player';
-import { colors, layout, radius, spacing } from '@/theme';
+import { createStyles, colors, layout, radius, spacing } from '@/theme';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -429,7 +429,7 @@ export function EndSessionPrompt({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   dialWrap: {
     alignSelf: 'center',
     alignItems: 'center',
@@ -463,13 +463,13 @@ const styles = StyleSheet.create({
     bottom: 0,
     height: 2,
     width: DIAL - 40,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: c.surfaceMuted,
     borderRadius: radius.pill,
     overflow: 'hidden',
   },
   sessionFill: {
     height: 2,
-    backgroundColor: colors.sage,
+    backgroundColor: c.sage,
   },
   controls: {
     gap: spacing[2],
@@ -491,7 +491,7 @@ const styles = StyleSheet.create({
     width: layout.primaryTouchTarget,
     height: layout.primaryTouchTarget,
     borderRadius: radius.circle,
-    backgroundColor: colors.sageDeep,
+    backgroundColor: c.sageDeep,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -511,7 +511,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[4],
     borderRadius: radius.pill,
     borderWidth: layout.hairline,
-    borderColor: colors.line,
+    borderColor: c.line,
   },
   cueHeader: {
     flexDirection: 'row',
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   endSheet: {
-    backgroundColor: colors.surfaceRaised,
+    backgroundColor: c.surfaceRaised,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
     padding: spacing[6],
@@ -562,4 +562,4 @@ const styles = StyleSheet.create({
   endKeepGoing: {
     alignSelf: 'stretch',
   },
-});
+}));

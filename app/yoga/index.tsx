@@ -7,14 +7,14 @@
  */
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { BackButton, Card, Reveal, Screen, ScreenHeader, SectionHeading, Text } from '@/components/ui';
 import { ProgramCard } from '@/components/yoga';
 import { yogaPrograms } from '@/content/yoga';
 import type { YogaProgramId, YogaProgramState, YogaRecommendation } from '@/domain/yoga';
 import { loadEnrollments } from '@/services/yogaService';
-import { colors, spacing } from '@/theme';
+import { createStyles, colors, spacing } from '@/theme';
 
 type Enrollment = {
   state: YogaProgramState;
@@ -109,11 +109,11 @@ export default function YogaProgramsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   stack: {
     gap: spacing[4],
   },
   paragraph: {
     marginTop: spacing[3],
   },
-});
+}));

@@ -137,6 +137,35 @@ export function IconLeaf({ size = 24, color = colors.sageDeep, weight = STROKE }
   );
 }
 
+/** Arrow — the quiet "open it" mark inside a primary pill. */
+export function IconArrowRight({ size = 16, color = colors.ink, weight = 1.8 }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M5 12h14M13 6l6 6-6 6"
+        stroke={color}
+        strokeWidth={weight}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/** Breath — one slow exhale, drawn as an undulating line. */
+export function IconBreath({ size = 88, color = colors.sage, weight = STROKE }: IconProps) {
+  return (
+    <Svg width={size} height={Math.round(size * 0.41)} viewBox="0 0 88 36" fill="none">
+      <Path
+        d="M2 24c12 0 16-16 28-16s16 20 28 20 16-16 28-16"
+        stroke={color}
+        strokeWidth={weight}
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
 export function IconChevron({ size = 20, color = colors.inkFaint, weight = STROKE }: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -258,6 +287,31 @@ export function IconCheck({ size = 16, color = colors.sageDeep, weight = 2 }: Ic
   );
 }
 
+/** Menu — three quiet rules, the width of the wordmark. */
+export function IconMenu({ size = 24, color = colors.ink, weight = STROKE }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M4 7h16M4 12h12M4 17h16"
+        stroke={color}
+        strokeWidth={weight}
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
+/** Settings — two sliders, tuned rather than toggled. */
+export function IconSettings({ size = 24, color = colors.ink, weight = STROKE }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Path d="M4 8h8M17 8h3M4 16h3M12 16h8" stroke={color} strokeWidth={weight} strokeLinecap="round" />
+      <Circle cx={15} cy={8} r={2.2} stroke={color} strokeWidth={weight} />
+      <Circle cx={9.5} cy={16} r={2.2} stroke={color} strokeWidth={weight} />
+    </Svg>
+  );
+}
+
 /**
  * Icon geometry keyed by route, so the tab bar and any future navigation
  * surface resolve the same mark from one place.
@@ -265,7 +319,7 @@ export function IconCheck({ size = 16, color = colors.sageDeep, weight = 2 }: Ic
 export const tabIcons = {
   index: IconToday,
   sessions: IconSessions,
-  mobility: IconMobility,
+  workouts: IconMobility,
   progress: IconProgress,
   profile: IconProfile,
 } as const;

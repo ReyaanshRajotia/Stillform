@@ -65,6 +65,15 @@ export const ink = {
   10: '#1A231D',
 } as const;
 
+/**
+ * The paper every guide illustration is drawn on.
+ *
+ * It never changes with the scheme: the artwork itself is a fixed warm print,
+ * so the mat around a contained image has to match it exactly. Any leftover
+ * space then reads as margin, not as a hole in the frame.
+ */
+export const illustrationPaper = '#FCF5E7';
+
 /** Warm clay. Caution, modification cues, side-right geometry. Never alarming. */
 export const clay = {
   1: '#F3E4DA',
@@ -80,7 +89,18 @@ export const clay = {
 /* Semantic colors                                                            */
 /* -------------------------------------------------------------------------- */
 
-export const colors = {
+/**
+ * Two complete palettes, resolved at read time.
+ *
+ * Light is the warm paper room the app was drawn in. Dark is the same room at
+ * night: the beige becomes a warm green-black, the paper surfaces become
+ * charcoal-forest panels, and the sage accent inverts — a pale botanical ink
+ * that carries both text and the primary button fill, with deep ink on top.
+ *
+ * Every component reads `colors` / `semantic` / `type` through proxies, so a
+ * single palette swap repaints the whole app without per-screen conditionals.
+ */
+const lightColors = {
   /** Page background. Warm beige. */
   canvas: paper[3],
   /** Raised cards and sheets. */
@@ -108,16 +128,80 @@ export const colors = {
 
   /** Main text. */
   ink: ink[9],
+  /** Strongest text — editorial display. */
+  inkStrong: ink[10],
   inkMuted: ink[5],
   inkFaint: ink[3],
   inkOnDark: paper[1],
 
   /** Caution / modification only. */
   warmClay: clay[5],
-} as const;
+};
+
+/** Widens literal palette values to plain strings so both schemes fit. */
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? Widen<U>[]
+    : { [K in keyof T]: Widen<T[K]> };
+
+export type ColorPalette = Widen<typeof lightColors>;
+
+const darkColors: ColorPalette = {
+  canvas: '#141812',
+  surface: '#1B201A',
+  surfaceRaised: '#22281F',
+  surfaceMuted: '#262C24',
+  surfaceSunken: '#0E120D',
+  /** Inverted ribbon: a pale sage plate in a dark room. */
+  surfaceInverse: '#DDE6D8',
+
+  line: '#2C332B',
+  lineStrong: '#3B4438',
+
+  sage: '#8FAE95',
+  /** Accent ink *and* the primary button fill — deep ink sits on top. */
+  sageDeep: '#AECBB4',
+  sagePale: '#273328',
+  sageTint: '#1E2820',
+  sageWash: '#182018',
+
+  ink: '#E8EBE2',
+  inkStrong: '#F4F6EE',
+  inkMuted: '#A0A899',
+  inkFaint: '#85907F',
+  inkOnDark: '#121710',
+
+  warmClay: '#D6A88C',
+};
+
+export type ColorScheme = 'light' | 'dark';
+
+let scheme: ColorScheme = 'light';
+
+/** Called by the theme provider before the tree renders. */
+export function setActiveScheme(next: ColorScheme) {
+  scheme = next;
+}
+
+export function activeScheme(): ColorScheme {
+  return scheme;
+}
+
+export function paletteFor(target: ColorScheme): ColorPalette {
+  return target === 'dark' ? darkColors : lightColors;
+}
+
+/** Resolves to the active palette on every property read. */
+export const colors = new Proxy({} as ColorPalette, {
+  get: (_target, key) => paletteFor(scheme)[key as keyof ColorPalette],
+  has: (_target, key) => key in lightColors,
+  ownKeys: () => Reflect.ownKeys(lightColors),
+  getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+});
 
 /** Purpose-named aliases so screens never hard-code a ramp step. */
-export const semantic = {
+const lightSemantic = {
   bg: {
     canvas: paper[3],
     surface: paper[1],
@@ -178,7 +262,7 @@ export const semantic = {
     rightSoft: spruce[1],
   },
   /** Progress geometry: quiet, ordered, never a "heat" scale. */
-  chart: [sage[9], sage[8], sage[7], sage[6], sage[5], sage[4]] as const,
+  chart: [sage[9], sage[8], sage[7], sage[6], sage[5], sage[4]] as string[],
   /** Illustration-only palette (artwork, not chrome). */
   art: {
     body: paper[5],
@@ -211,9 +295,107 @@ export const semantic = {
     shoeShade: '#39463D',
     sock: paper[1],
   },
-} as const;
+};
 
-export type ColorToken = keyof typeof colors;
+export type SemanticPalette = Widen<typeof lightSemantic>;
+
+const darkSemantic: SemanticPalette = {
+  bg: {
+    canvas: '#141812',
+    surface: '#1B201A',
+    raised: '#22281F',
+    muted: '#262C24',
+    sunken: '#0E120D',
+    inverse: '#DDE6D8',
+    selected: '#26332A',
+    selectedSoft: '#1E2820',
+    caution: '#2A211B',
+  },
+  text: {
+    primary: '#E8EBE2',
+    secondary: '#A0A899',
+    tertiary: '#85907F',
+    display: '#F4F6EE',
+    onAccent: '#121710',
+    accent: '#AECBB4',
+    accentSoft: '#8FAE95',
+    caution: '#D6A88C',
+    inverse: '#121710',
+  },
+  border: {
+    subtle: '#2C332B',
+    strong: '#3B4438',
+    accent: '#8FAE95',
+    selected: '#8FAE95',
+    caution: '#7E5A46',
+    focus: '#9FBF9F',
+  },
+  action: {
+    primary: '#AECBB4',
+    primaryPressed: '#C2DCC7',
+    primaryDisabled: '#2C332B',
+    secondary: '#1B201A',
+    secondaryBorder: '#3B4438',
+    ghost: 'transparent',
+  },
+  state: {
+    running: '#8FAE95',
+    runningSoft: '#1E2820',
+    paused: '#3B4438',
+    pausedSoft: '#262C24',
+    pausedText: '#C6CFC0',
+    transitioning: '#7C9C86',
+    transitioningSoft: '#182018',
+    preparing: '#D6A88C',
+    preparingSoft: '#2A211B',
+    completed: '#8FAE95',
+    warning: '#D6A88C',
+    warningBg: '#2A211B',
+  },
+  side: {
+    left: '#8FAE95',
+    leftSoft: '#1E2820',
+    right: '#87988A',
+    rightSoft: '#20261F',
+  },
+  chart: ['#AECBB4', '#8FAE95', '#7C9C86', '#6C8A76', '#5C7866', '#4E6656'],
+  /** The figure stays the same character; the ground it stands on goes dark. */
+  art: {
+    body: '#2C342B',
+    bodyShade: '#242C24',
+    bodyHighlight: '#374036',
+    limb: '#39423A',
+    outline: '#C9D8CB',
+    outlineSoft: '#9FB0A2',
+    joint: '#B7CDBB',
+    ground: '#39423A',
+    pathHint: '#D6A88C',
+    breathRing: '#8FAE95',
+    breathRingSoft: '#26332A',
+    contact: '#D6A88C',
+    backplate: '#181D18',
+    skin: '#D9A986',
+    skinShade: '#C08D6F',
+    hair: '#33291F',
+    top: '#446A6E',
+    topShade: '#38585C',
+    shorts: '#3A423E',
+    shortsShade: '#2F3632',
+    shoe: '#4A5A50',
+    shoeShade: '#39463D',
+    sock: '#C9D2C6',
+  },
+};
+
+export const semantic = new Proxy({} as SemanticPalette, {
+  get: (_target, key) =>
+    (scheme === 'dark' ? darkSemantic : lightSemantic)[key as keyof SemanticPalette],
+  has: (_target, key) => key in lightSemantic,
+  ownKeys: () => Reflect.ownKeys(lightSemantic),
+  getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+});
+
+export type ColorToken = keyof ColorPalette;
 
 /* -------------------------------------------------------------------------- */
 /* Spacing, radius, layout                                                    */
@@ -260,30 +442,64 @@ export const layout = {
 } as const;
 
 /** Warm-tinted shadows. Depth is a whisper, never a drop shadow. */
-export const shadow = {
+const lightShadow = {
   none: {},
   card: {
-    shadowColor: ink[9],
+    shadowColor: ink[9] as string,
     shadowOpacity: 0.05,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 6 },
     elevation: 2,
   },
   sheet: {
-    shadowColor: ink[9],
+    shadowColor: ink[9] as string,
     shadowOpacity: 0.08,
     shadowRadius: 32,
     shadowOffset: { width: 0, height: -6 },
     elevation: 8,
   },
   raised: {
-    shadowColor: ink[9],
+    shadowColor: ink[9] as string,
     shadowOpacity: 0.07,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 10 },
     elevation: 5,
   },
-} as const;
+};
+
+/** Night depth is black and a little stronger, so cards still lift. */
+const darkShadow: typeof lightShadow = {
+  none: {},
+  card: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.32,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 2,
+  },
+  sheet: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.42,
+    shadowRadius: 32,
+    shadowOffset: { width: 0, height: -6 },
+    elevation: 8,
+  },
+  raised: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.38,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 5,
+  },
+};
+
+export function shadowFor(target: ColorScheme): typeof lightShadow {
+  return target === 'dark' ? darkShadow : lightShadow;
+}
+
+export const shadow = new Proxy({} as typeof lightShadow, {
+  get: (_target, key) => shadowFor(scheme)[key as keyof typeof lightShadow],
+});
 
 export const opacity = {
   disabled: 0.4,

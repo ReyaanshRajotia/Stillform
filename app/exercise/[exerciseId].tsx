@@ -7,7 +7,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import { PoseCanvas } from '@/components/movement/PoseCanvas';
 import { PoseStage } from '@/components/movement/PoseStage';
@@ -28,7 +28,7 @@ import { openingPose } from '@/components/session';
 import { allSessions, exerciseById, getIllustration, sessionPlans } from '@/content/catalog';
 import { formatDurationHuman } from '@/domain/plan';
 import { exerciseCautions } from '@/domain/safety';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 export default function ExerciseDetailScreen() {
   const params = useLocalSearchParams<{ exerciseId: string }>();
@@ -233,7 +233,7 @@ export default function ExerciseDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   title: {
     marginTop: spacing[1],
     marginBottom: spacing[3],
@@ -266,4 +266,4 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[5],
   },
-});
+}));

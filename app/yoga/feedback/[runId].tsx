@@ -11,7 +11,7 @@
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import {
   BackButton,
@@ -37,7 +37,7 @@ import { parseYogaSessionId } from '@/services/yogaService';
 import { yogaAsanaById, yogaProgramById } from '@/content/yoga';
 import { dayByNumber, type YogaOutcome, type YogaProgramId, type YogaVariant } from '@/domain/yoga';
 import { useYogaStore } from '@/stores/yogaStore';
-import { colors, layout, spacing } from '@/theme';
+import { createStyles, colors, layout, spacing } from '@/theme';
 
 export default function YogaFeedbackScreen() {
   const params = useLocalSearchParams<{ runId: string }>();
@@ -255,7 +255,7 @@ export default function YogaFeedbackScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   action: {
     marginTop: spacing[6],
     alignSelf: 'flex-start',
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[5],
     borderTopWidth: layout.hairline,
-    borderTopColor: colors.line,
+    borderTopColor: c.line,
     paddingTop: spacing[3],
   },
-});
+}));

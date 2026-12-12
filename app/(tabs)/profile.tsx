@@ -6,7 +6,7 @@
  */
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Linking, View } from 'react-native';
 
 import {
   Button,
@@ -19,27 +19,14 @@ import {
   SectionHeading,
   Text,
 } from '@/components/ui';
-import { IconCheck } from '@/components/ui/icons';
 import { allExercises, allIllustrations, allSessions } from '@/content/catalog';
 import { FIRST_USE_DISCLOSURE } from '@/domain/safety';
 import { deleteAllRuns } from '@/db/runRepository';
-import { savePreferences } from '@/services/preferenceService';
-import {
-  usePreferencesStore,
-  type MotionPreference,
-  type Preferences,
-} from '@/stores/preferencesStore';
-import { colors, layout, radius, spacing } from '@/theme';
+import { createStyles, colors, spacing } from '@/theme';
 
 export default function ProfileScreen() {
-  const preferences = usePreferencesStore();
   const router = useRouter();
   const [dataNote, setDataNote] = useState<string | null>(null);
-
-  const update = <K extends keyof Preferences>(key: K, value: Preferences[K]) => {
-    preferences.set(key, value);
-    savePreferences().catch(() => undefined);
-  };
 
   return (
     <Screen>
@@ -47,77 +34,9 @@ export default function ProfileScreen() {
         <ScreenHeader
           overline="Preferences"
           title="Profile"
-          lede="Preferences are stored on this device. There is no account and nothing to sign into."
+          lede="Your history, photos and settings stay on this device. There is no account and nothing to sign into."
         />
       </Reveal>
-
-      <SectionHeading title="Guidance during a session" />
-      <Card padding={0}>
-        <ToggleRow
-          label="Keep the screen awake"
-          hint="Prevents the display sleeping while a session runs."
-          value={preferences.keepAwake}
-          onChange={(next) => update('keepAwake', next)}
-        />
-        <ToggleRow
-          label="Haptics"
-          hint="A discreet tap at transitions, side changes and completion."
-          value={preferences.haptics}
-          onChange={(next) => update('haptics', next)}
-        />
-        <ToggleRow
-          label="Voice cues"
-          hint="Spoken announcements at transitions. Off by default."
-          value={preferences.voiceCues}
-          onChange={(next) => update('voiceCues', next)}
-        />
-        <ToggleRow
-          label="Spoken countdown"
-          hint="Speaks the seconds remaining. Screen reader users usually prefer this off."
-          value={preferences.spokenCountdown}
-          onChange={(next) => update('spokenCountdown', next)}
-          last
-        />
-      </Card>
-
-      <SectionHeading title="Motion" />
-      <Card>
-        <Text variant="bodyS" color={colors.inkMuted}>
-          Illustrations animate gently by default. Reduce Motion replaces every loop with a still
-          pose and the written guidance.
-        </Text>
-        <View style={styles.chipRow}>
-          {(['system', 'on', 'off'] as MotionPreference[]).map((option) => (
-            <Pressable
-              key={option}
-              accessibilityRole="button"
-              accessibilityState={{ selected: preferences.reduceMotion === option }}
-              accessibilityLabel={
-                option === 'system' ? 'Follow the system setting' : option === 'on' ? 'Always reduce motion' : 'Always allow motion'
-              }
-              onPress={() => update('reduceMotion', option)}
-              style={({ pressed }) => [
-                styles.motionChip,
-                preferences.reduceMotion === option ? styles.motionChipSelected : null,
-                pressed ? { opacity: 0.85 } : null,
-              ]}
-            >
-              {preferences.reduceMotion === option ? (
-                <View style={styles.chipMark}>
-                  <IconCheck size={14} />
-                </View>
-              ) : null}
-              <Text variant="labelS">
-                {option === 'system'
-                  ? 'System'
-                  : option === 'on'
-                    ? 'Always static'
-                    : 'Always animate'}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      </Card>
 
       <SectionHeading title="Safety" />
       <Card>
@@ -128,7 +47,7 @@ export default function ProfileScreen() {
         ))}
         <Divider />
         <Text variant="caption" color={colors.inkFaint}>
-          Stillform offers general movement guidance, not medical advice, and never claims to
+          Relax offers general movement guidance, not medical advice, and never claims to
           diagnose, treat, or permanently change your body.
         </Text>
       </Card>
@@ -173,7 +92,7 @@ export default function ProfileScreen() {
             label="Open privacy policy"
             variant="ghost"
             onPress={() => {
-              Linking.openURL('https://example.com/stillform/privacy').catch(() => undefined);
+              Linking.openURL('https://example.com/relax/privacy').catch(() => undefined);
             }}
           />
         </View>
@@ -207,82 +126,9 @@ export default function ProfileScreen() {
   );
 }
 
-function ToggleRow({
-  label,
-  hint,
-  value,
-  onChange,
-  last = false,
-}: {
-  label: string;
-  hint: string;
-  value: boolean;
-  onChange: (next: boolean) => void;
-  last?: boolean;
-}) {
-  return (
-    <View style={[styles.toggleRow, last ? styles.toggleRowLast : null]}>
-      <View style={styles.toggleText}>
-        <Text variant="titleS">{label}</Text>
-        <Text variant="caption">{hint}</Text>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        accessibilityLabel={label}
-        accessibilityHint={hint}
-        trackColor={{ false: colors.surfaceMuted, true: colors.sage }}
-        thumbColor={colors.surfaceRaised}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   lede: {
     marginTop: spacing[2],
-  },
-  toggleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing[4],
-    paddingHorizontal: spacing[5],
-    paddingVertical: spacing[4],
-    minHeight: layout.minTouchTarget,
-    borderBottomWidth: layout.hairline,
-    borderBottomColor: colors.line,
-  },
-  toggleRowLast: {
-    borderBottomWidth: 0,
-  },
-  toggleText: {
-    flex: 1,
-    gap: 2,
-  },
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing[2],
-    marginTop: spacing[4],
-  },
-  motionChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing[2],
-    minHeight: layout.minTouchTarget,
-    justifyContent: 'center',
-    paddingHorizontal: spacing[4],
-    borderRadius: radius.pill,
-    borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-  },
-  chipMark: {
-    marginLeft: -spacing[1],
-  },
-  motionChipSelected: {
-    backgroundColor: colors.sagePale,
-    borderColor: colors.sage,
   },
   safetyLine: {
     marginBottom: spacing[2],
@@ -301,4 +147,4 @@ const styles = StyleSheet.create({
   dataNote: {
     marginTop: spacing[3],
   },
-});
+}));

@@ -9,7 +9,7 @@
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, AppState, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { PoseStage } from '@/components/movement/PoseStage';
@@ -47,7 +47,7 @@ import {
 import { startTicker } from '@/services/timerService';
 import { readPreferences, usePreferencesStore } from '@/stores/preferencesStore';
 import { usePlayerStore } from '@/stores/playerStore';
-import { colors, spacing } from '@/theme';
+import { createStyles, colors, spacing } from '@/theme';
 
 const MOODS = ['Calmer', 'Looser', 'Same', 'Sore'] as const;
 
@@ -156,7 +156,14 @@ export default function PlayerScreen() {
 
     const preferences = readPreferences();
     if (phase === 'running') {
-      void announce(`${shown.label}. Hold.`, preferences.voiceCues);
+      // Hold for a stretch, work for a dynamic movement, breathe for a rest.
+      const word =
+        shown.exercise.id === 'workout-rest'
+          ? 'Breathe.'
+          : shown.exercise.mode === 'static'
+            ? 'Hold.'
+            : 'Work.';
+      void announce(`${shown.label}. ${word}`, preferences.voiceCues);
       void cue('phase-change');
     } else if (phase === 'preparing') {
       void announce(`Get into position for ${shown.label}.`, preferences.voiceCues);
@@ -369,7 +376,7 @@ function formatElapsed(ms: number): string {
   return minutes > 0 ? `${minutes}m ${seconds % 60}s` : `${seconds}s`;
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles((c) => ({
   screen: {
     paddingHorizontal: spacing[5],
   },
@@ -390,4 +397,4 @@ const styles = StyleSheet.create({
   footnote: {
     marginTop: spacing[2],
   },
-});
+}));
